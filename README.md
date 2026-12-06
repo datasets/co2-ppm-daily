@@ -9,10 +9,9 @@ To regenerate the data, run from the repo root:
 
 ```
 python scripts/co2-ppm-daily-flow.py
-python scripts/validate.py
 ```
 
-The flow script fails (and leaves the data untouched) if the source returns an HTTP error or something that is not the Scripps file. `validate.py` checks the CSV before the weekly GitHub Action commits it: header, dates unique and increasing, values in a plausible range, and no big drop in rows or dates compared with the last commit. A failure turns the run red and nothing is committed. A monthly `keepalive` workflow stops GitHub disabling the weekly job after 60 days without a commit.
+The flow script fails (and leaves the data untouched) if the source returns an HTTP error or something that is not the Scripps file. The shared data gate (`upkeep.gate` and the field constraints in `datapackage.json`) checks the CSV before the weekly GitHub Action commits it: header, unique dates that do not go backwards or into the future, values in a plausible range, and no big drop in rows compared with the last commit. A failure turns the run red and nothing is committed. A monthly `keepalive` workflow stops GitHub disabling the weekly job after 60 days without a commit.
 
 ### Data
 
