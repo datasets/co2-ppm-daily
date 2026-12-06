@@ -1,7 +1,7 @@
 {
-  "bytes": 375994,
-  "count_of_rows": 19845,
-  "hash": "908a23257843ce4d642c7fcd45a8a893",
+  "bytes": 353678,
+  "count_of_rows": 18614,
+  "hash": "370c5829f8c51eb9ce2197008d4717b1",
   "name": "co2-ppm-daily",
   "profile": "data-package",
   "resources": [
@@ -38,6 +38,24 @@
     }
   ],
   "title": "CO2 PPM - Trends in Atmospheric Carbon Dioxide",
+  "description": "Daily mean atmospheric CO2 (ppm) at Mauna Loa Observatory, Hawaii, from the Scripps CO2 Program in situ record (daily baseline values on the 12 scale), 1958 to present.",
+  "sources": [
+    {
+      "title": "Scripps CO2 Program, Mauna Loa Observatory daily in situ CO2",
+      "path": "https://keelinglabsites.ucsd.edu/websitedataco2/daily_in_situ_co2_mlo.csv"
+    },
+    {
+      "title": "Scripps CO2 Program, Mauna Loa station record page",
+      "path": "https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "ODC-PDDL-1.0",
+      "path": "http://opendatacommons.org/licenses/pddl/",
+      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+    }
+  ],
   "views": [
     {
       "name": "graph",
@@ -54,5 +72,11 @@
         ]
       }
     }
-  ]
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }

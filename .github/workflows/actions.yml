@@ -7,10 +7,10 @@ on:
   push:
     branches:
       - main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch: 
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -20,10 +20,10 @@ jobs:
 
     steps:
     - name: Check out repository
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Set up Python 3.12
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.12'
 
@@ -31,9 +31,18 @@ jobs:
       run: |
         pip install -r scripts/requirements.txt
 
+    # Fetches with retries and exits non-zero on an HTTP error or a response
+    # that is not the Scripps file, leaving the committed data untouched.
     - name: Run co2-ppm-daily-flow
       run: |
         python scripts/co2-ppm-daily-flow.py
+
+    # Fail closed. Validate the data before committing; a failure here turns
+    # the run red and nothing is committed.
+    - name: Validate data
+      run: |
+        python scripts/validate.py --baseline-ref HEAD
+        pipx run frictionless validate datapackage.json
 
     - name: Configure Git
       run: |

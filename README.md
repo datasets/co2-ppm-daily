@@ -1,17 +1,22 @@
 <a className="gh-badge" href="https://datahub.io/core/co2-ppm-daily"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-This dataset was created using data from [Earth System Research Laboratory](https://www.esrl.noaa.gov/).
-This data contains Atmospheric Carbon Dioxide Dry Air Mole Fractions from quasi-continuous daily measurements at Mauna Loa, Hawaii.
+Daily atmospheric CO2 at Mauna Loa Observatory, Hawaii, 1958 to present: the daily baseline values of the [Scripps CO2 Program](https://scrippsco2.ucsd.edu/) in situ record (the Keeling Curve), on the Scripps 12 calibration scale. Days with no baseline value are omitted.
 
 
 ### Preparation
 
-To generate output file you should only run the script:
-`co2-ppm-daily-flow.py`
+To regenerate the data, run from the repo root:
+
+```
+python scripts/co2-ppm-daily-flow.py
+python scripts/validate.py
+```
+
+The flow script fails (and leaves the data untouched) if the source returns an HTTP error or something that is not the Scripps file. `validate.py` checks the CSV before the weekly GitHub Action commits it: header, dates unique and increasing, values in a plausible range, and no big drop in rows or dates compared with the last commit. A failure turns the run red and nothing is committed. A monthly `keepalive` workflow stops GitHub disabling the weekly job after 60 days without a commit.
 
 ### Data
 
-Data has been sourced from Scripps Laboratory, specifically: https://scrippsco2.ucsd.edu/assets/data/atmospheric/stations/in_situ_co2/daily/daily_in_situ_co2_mlo.csv.
+Data is sourced from the Scripps CO2 Program, Scripps Institution of Oceanography (UC San Diego): https://keelinglabsites.ucsd.edu/websitedataco2/daily_in_situ_co2_mlo.csv, linked from the [Mauna Loa station record page](https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/). Scripps moved the file there in 2025 from its old address (`scrippsco2.ucsd.edu/assets/data/atmospheric/stations/in_situ_co2/daily/daily_in_situ_co2_mlo.csv`, now 404); it is the same series, and all history up to August 2025 is unchanged.
 
 Output file is located in: `data/co2-ppm-daily.csv`
 
