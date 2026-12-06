@@ -44,6 +44,8 @@ jobs:
         python scripts/validate.py --baseline-ref HEAD
         pipx run frictionless validate datapackage.json
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Configure Git
       run: |
         git config --global user.email "${{ env.CI_COMMIT_EMAIL }}"

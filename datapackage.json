@@ -76,7 +76,16 @@
   "upkeep": {
     "mode": "living",
     "refresh": "weekly",
-    "workflow": ".github/workflows/actions.yml"
+    "workflow": ".github/workflows/actions.yml",
+    "gate": {
+      "minRows": 18000,
+      "resources": {
+        "co2-ppm-daily": {
+          "key": "date",
+          "dateField": "date"
+        }
+      }
+    }
   },
   "status": "monitored"
 }
