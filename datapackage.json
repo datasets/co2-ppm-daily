@@ -24,11 +24,19 @@
         "fields": [
           {
             "name": "date",
-            "type": "date"
+            "type": "date",
+            "constraints": {
+              "required": true
+            }
           },
           {
             "name": "value",
-            "type": "number"
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 250,
+              "maximum": 600
+            }
           }
         ],
         "missingValues": [
@@ -82,9 +90,11 @@
       "resources": {
         "co2-ppm-daily": {
           "key": "date",
-          "dateField": "date"
+          "dateField": "date",
+          "noFutureDates": true
         }
-      }
+      },
+      "minRatio": 0.9
     }
   },
   "status": "monitored"
