@@ -45,8 +45,8 @@
       }
     }
   ],
-  "title": "CO2 PPM - Trends in Atmospheric Carbon Dioxide",
-  "description": "Daily mean atmospheric CO2 (ppm) at Mauna Loa Observatory, Hawaii, from the Scripps CO2 Program in situ record (daily baseline values on the 12 scale), 1958 to present.",
+  "title": "Carbon dioxide in the air at Mauna Loa, daily since 1958",
+  "description": "Carbon dioxide in the air is about 430 parts per million, more than a third higher than in 1958, and it is rising three times as fast as in the 1960s. Daily readings from Mauna Loa, Hawaii (the Keeling Curve), from the Scripps CO2 Program.",
   "sources": [
     {
       "title": "Scripps CO2 Program, Mauna Loa Observatory daily in situ CO2",
@@ -67,16 +67,53 @@
   "views": [
     {
       "name": "graph",
-      "title": "Trends in Atmospheric Carbon Dioxide",
+      "title": "Carbon dioxide in the air is up by more than a third since 1958",
+      "description": "Daily carbon dioxide at Mauna Loa, Hawaii, in parts per million. The yearly wiggle is plants growing and dying back in the northern hemisphere.",
       "resources": [
         "co2-ppm-daily"
       ],
-      "specType": "simple",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "date",
-        "series": [
-          "value"
+        "dateFields": [
+          "date"
+        ],
+        "height": 400,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "Parts per million",
+          "grid": true,
+          "domain": [
+            300,
+            440
+          ]
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "value",
+            "stroke": "#111827",
+            "tip": true
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "x": "1958-03-30",
+                "y": 316.16,
+                "label": "1958: 316"
+              }
+            ],
+            "x": "x",
+            "y": "y",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dy": -14
+          }
         ]
       }
     }
