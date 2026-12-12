@@ -1,7 +1,7 @@
 {
-  "bytes": 353678,
-  "count_of_rows": 18614,
-  "hash": "370c5829f8c51eb9ce2197008d4717b1",
+  "bytes": 354514,
+  "count_of_rows": 18658,
+  "hash": "75c8a3eae82bbf402e2f5706a921869f",
   "name": "co2-ppm-daily",
   "profile": "data-package",
   "resources": [
