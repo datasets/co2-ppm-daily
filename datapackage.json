@@ -103,7 +103,7 @@
             "staticData": [
               {
                 "x": "1958-03-30",
-                "y": 316.16,
+                "y": 327,
                 "label": "1958: 316"
               }
             ],
@@ -111,8 +111,7 @@
             "y": "y",
             "text": "label",
             "fontSize": 11,
-            "textAnchor": "start",
-            "dy": -14
+            "textAnchor": "start"
           }
         ]
       }
