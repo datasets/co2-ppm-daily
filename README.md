@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/co2-ppm-daily"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Daily atmospheric CO2 at Mauna Loa Observatory, Hawaii, 1958 to present: the daily baseline values of the [Scripps CO2 Program](https://scrippsco2.ucsd.edu/) in situ record (the Keeling Curve), on the Scripps 12 calibration scale. Days with no baseline value are omitted. The 68 readings from 14 December 2022 to 5 March 2023 were taken at the nearby Maunakea Observatory.
+The last day with less than 400 parts per million of carbon dioxide in the air over Hawaii was 29 August 2016. Daily atmospheric CO2 at Mauna Loa Observatory, Hawaii, 1958 to present: the daily baseline values of the [Scripps CO2 Program](https://scrippsco2.ucsd.edu/) in situ record (the Keeling Curve), on the Scripps 12 calibration scale. Days with no baseline value are omitted. The 68 readings from 14 December 2022 to 5 March 2023 were taken at the nearby Maunakea Observatory.
 
 
 ### Preparation
